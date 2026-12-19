@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amigo secreto das amigas</title>
+<meta name="claude:search" content="Página de sorteio de amigo secreto à distância. A organizadora digita os nomes, sorteia de uma vez e recebe um link secreto para cada participante, que abre o próprio link e revela quem tirou. Visual festivo vermelho com um envelope ilustrado. Também chamado de amigo oculto, secret santa ou sorteio de presentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d7263d,#5e0d18);--card:light-dark(#fff,#21090d);--ink:light-dark(#2a0a10,#fbe9ec);--soft:light-dark(#7a4a52,#c9a2a9);--gold:#ffcf3f;--pine:light-dark(#0f5b3a,#3fbf86);--line:light-dark(#f0d6da,#4a1b23);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}}
+h1{font:400 clamp(36px,6vw,54px)/1.05 "Bagel Fat One",Nunito,sans-serif;color:var(--on);margin:0 0 12px}
+.lead{color:#ffe7ea;font-size:17px;max-width:34em;margin:0 0 20px}
+.art{width:100%;max-width:420px;display:block;margin:0 auto}
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,3vw,28px);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+h2{font:400 24px/1.15 "Bagel Fat One",Nunito,sans-serif;margin:0 0 6px}
+.hint{color:var(--soft);font-size:14px;margin:0 0 14px}
+label{font-weight:800;font-size:14px;display:block;margin:14px 0 6px}
+.add{display:flex;gap:8px}
+input{font:inherit;font-size:16px;width:100%;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);min-height:46px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button,.btn{font:800 15px/1 Nunito,sans-serif;border:0;border-radius:12px;min-height:46px;padding:0 18px;cursor:pointer;background:var(--pine);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+button.big{width:100%;font-size:18px;min-height:56px;background:var(--bg);margin-top:18px}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;min-height:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:light-dark(#fdeef0,#3a1219);border-radius:99px;padding:4px 4px 4px 14px;font-weight:700}
+.chip button{min-height:32px;width:32px;padding:0;background:transparent;color:var(--soft);font-size:18px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.warn{color:var(--bg);font-weight:700;font-size:14px;min-height:1.2em;margin:8px 0 0}
+.how{display:grid;gap:10px;margin:0;padding:0;list-style:none;color:#fff}
+.how li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.how b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#5e0d18;display:grid;place-items:center;font-size:14px}
+.list{display:grid;gap:10px;margin-top:12px}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.item .nm{flex:1 1 120px;font-weight:800;font-size:17px}
+.item .btn,.item button{min-height:42px;padding:0 14px;font-size:14px}
+.wa{background:#1f9d55}
+.ok{color:var(--pine);font-weight:800;font-size:13px}
+.reveal{max-width:520px;margin:0 auto;text-align:center}
+.reveal h1{margin-bottom:6px}
+.env{width:min(340px,80vw);margin:10px auto 0;display:block;cursor:pointer}
+.env .flap{transform-origin:50% 0;transition:transform .6s ease}
+.env.open .flap{transform:rotateX(180deg)}
+.tag{background:var(--card);border-radius:22px;padding:22px;margin-top:-6px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.who{font:400 clamp(40px,9vw,64px)/1.05 "Bagel Fat One",Nunito,sans-serif;color:var(--bg);margin:6px 0;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.meta span{background:light-dark(#fdeef0,#3a1219);border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px}
+small.foot{display:block;color:#ffd9de;font-size:13px;margin-top:18px}
+small.foot a{color:#fff}
+@media(prefers-reduced-motion:reduce){.env .flap{transition:none}}
+</style>
+
+</head>
+<body>
+<main id="app"></main>
+
+<template id="artTpl">
+<svg class="art" viewBox="0 0 420 300" role="img" aria-label="Envelope com cartão de amigo secreto e um presente">
+  <ellipse cx="210" cy="284" rx="170" ry="12" fill="#000" opacity=".18"/>
+  <rect x="270" y="150" width="120" height="118" rx="8" fill="#0f5b3a"/>
+  <rect x="270" y="150" width="40" height="118" fill="#0b4a2f"/>
+  <rect x="318" y="150" width="22" height="118" fill="#ffcf3f"/>
+  <rect x="262" y="132" width="136" height="30" rx="6" fill="#13704a"/>
+  <rect x="318" y="132" width="22" height="30" fill="#f2b92a"/>
+  <path d="M329 132c-30-36-58-10-34-2 12 4 24 3 34 2zM329 132c30-36 58-10 34-2-12 4-24 3-34 2z" fill="#ffcf3f" stroke="#e0a91c" stroke-width="3"/>
+  <g transform="rotate(-8 160 170)">
+    <rect x="40" y="100" width="240" height="160" rx="12" fill="#fff"/>
+    <rect x="70" y="40" width="180" height="150" rx="10" fill="#fff6d6" transform="rotate(4 160 115)"/>
+    <text x="160" y="92" text-anchor="middle" font-family="Bagel Fat One, sans-serif" font-size="22" fill="#d7263d" transform="rotate(4 160 115)">Você tirou…</text>
+    <rect x="98" y="108" width="124" height="14" rx="7" fill="#f2d98a" transform="rotate(4 160 115)"/>
+    <path d="M40 112l120 84 120-84v136a12 12 0 0 1-12 12H52a12 12 0 0 1-12-12z" fill="#fbe3e7"/>
+    <path d="M40 260l100-78M280 260l-100-78" stroke="#f0c7ce" stroke-width="3"/>
+    <circle cx="160" cy="196" r="18" fill="#d7263d"/>
+    <path d="M152 194c0-6 8-8 8-2 0-6 8-4 8 2 0 6-8 10-8 12 0-2-8-6-8-12z" fill="#fff"/>
+  </g>
+  <g fill="#ffcf3f"><circle cx="40" cy="60" r="5"/><circle cx="380" cy="80" r="4"/><circle cx="300" cy="40" r="6"/><circle cx="20" cy="200" r="3"/></g>
+</svg>
+</template>
+
+<script>
+{
+const BASE = location.origin + location.pathname;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,16) || 'amiga';
+const mul = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const h32 = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); return h >>> 0; };
+const hex = b => [...b].map(x => x.toString(16).padStart(2,'0')).join('');
+
+function encode(payload, giver) {
+  const salt = hex(crypto.getRandomValues(new Uint8Array(3)));
+  const r = mul(h32(salt + slug(giver)));
+  const bytes = new TextEncoder().encode(payload).map(b => b ^ Math.floor(r()*256));
+  return slug(giver) + '-' + salt + hex(bytes);
+}
+function decode(h) {
+  const i = h.lastIndexOf('-'); if (i < 1) return null;
+  const g = h.slice(0, i), code = h.slice(i + 1);
+  if (!/^[0-9a-f]{8,}$/.test(code) || code.length % 2) return null;
+  const salt = code.slice(0, 6), body = code.slice(6);
+  const r = mul(h32(salt + g));
+  const bytes = new Uint8Array(body.match(/../g).map(x => parseInt(x,16) ^ Math.floor(r()*256)));
+  try {
+    const p = new TextDecoder('utf-8', {fatal:true}).decode(bytes).split('|');
+    if (p.length < 4 || slug(p[0]) !== g) return null;
+    return {giver:p[0], recv:p[1], valor:p[2], data:p[3]};
+  } catch { return null; }
+}
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+let st = {names: [], valor: '', data: '', links: null, base: BASE};
+try { const s = JSON.parse(localStorage.getItem('as-state') || 'null'); if (s) st = {...st, ...s, base: BASE || s.base || ''}; } catch {}
+const save = () => { try { localStorage.setItem('as-state', JSON.stringify(st)); } catch {} };
+
+function organizer() {
+  const art = $('#artTpl').innerHTML;
+  $('#app').innerHTML = `
+  <section class="band"><div class="wrap">
+    <div>
+      <h1>Amigo secreto à distância</h1>
+      <p class="lead">Coloque os nomes, sorteie uma vez e mande para cada amiga o link dela. Só quem abre o link vê quem tirou.</p>
+      ${art}
+      <ol class="how" style="margin-top:22px">
+        <li><b>1</b><span>O sorteio é feito de uma vez só, em roda: os nomes são embaralhados e cada uma tira a próxima da roda.</span></li>
+        <li><b>2</b><span>Por isso ninguém tira a si mesma, nenhum nome sai duas vezes e ninguém fica sem amiga.</span></li>
+        <li><b>3</b><span>O resultado vai escondido dentro do link de cada uma. Nem a organizadora vê, se não abrir os links das outras.</span></li>
+      </ol>
+    </div>
+    <div class="card" id="panel"></div>
+  </div></section>`;
+  st.links ? results() : form();
+}
+
+function form() {
+  $('#panel').innerHTML = `
+    <h2>Quem vai participar?</h2>
+    <p class="hint">Digite um nome e aperte Enter. Precisa de pelo menos 3 pessoas.</p>
+    <form id="addF" class="add"><input id="nameIn" placeholder="Nome da amiga" autocomplete="off" maxlength="30"><button type="submit">Adicionar</button></form>
+    <div class="chips" id="chips"></div>
+    <p class="warn" id="warn"></p>
+    <div class="row2">
+      <div><label for="valorIn">Valor do presente</label><input id="valorIn" placeholder="Ex.: até R$ 50" maxlength="30"></div>
+      <div><label for="dataIn">Data da troca</label><input id="dataIn" placeholder="Ex.: 24/12 por vídeo" maxlength="40"></div>
+    </div>
+    <button class="big" id="go">Sortear</button>`;
+  $('#valorIn').value = st.valor; $('#dataIn').value = st.data;
+  $('#valorIn').oninput = e => { st.valor = e.target.value.replace(/\|/g,''); save(); };
+  $('#dataIn').oninput = e => { st.data = e.target.value.replace(/\|/g,''); save(); };
+  $('#addF').onsubmit = e => {
+    e.preventDefault();
+    const v = $('#nameIn').value.replace(/\|/g,'').trim();
+    if (!v) return;
+    if (st.names.some(n => slug(n) === slug(v))) { $('#warn').textContent = `Já tem uma ${v} na lista. Use sobrenome ou apelido para diferenciar.`; return; }
+    st.names.push(v); $('#nameIn').value = ''; $('#warn').textContent = ''; save(); chips(); $('#nameIn').focus();
+  };
+  $('#go').onclick = draw;
+  chips();
+}
+function chips() {
+  $('#chips').innerHTML = st.names.map((n,i) => `<span class="chip">${esc(n)}<button aria-label="Tirar ${esc(n)}" data-i="${i}">×</button></span>`).join('');
+  $('#chips').querySelectorAll('button').forEach(b => b.onclick = () => { st.names.splice(+b.dataset.i,1); save(); chips(); });
+  $('#go').disabled = st.names.length < 3;
+  $('#go').textContent = st.names.length < 3 ? `Sortear (faltam ${3 - st.names.length})` : `Sortear entre ${st.names.length} amigas`;
+}
+function draw() {
+  const roda = shuffle(st.names);
+  st.links = roda.map((g, i) => ({name: g, hash: encode([g, roda[(i+1) % roda.length], st.valor, st.data].join('|'), g)}))
+    .sort((a,b) => a.name.localeCompare(b.name, 'pt'));
+  save(); results();
+}
+const linkOf = l => (st.base || '') + '#' + l.hash;
+
+function results() {
+  $('#panel').innerHTML = `
+    <h2>Sorteio feito!</h2>
+    <p class="hint">Mande para cada amiga só o link dela. Para manter o segredo, não abra os links das outras. O seu é o que tem o seu nome.</p>
+    ${st.base ? '' : `<label for="baseIn">Cole aqui o link desta página (do botão Compartilhar)</label><input id="baseIn" placeholder="https://claude.ai/…">`}
+    <div class="list">${st.links.map((l,i) => `
+      <div class="item"><span class="nm">${esc(l.name)}</span>
+        <button data-c="${i}">Copiar link</button>
+        <a class="btn wa" data-w="${i}" target="_blank" rel="noopener" href="#">WhatsApp</a>
+        <span class="ok" id="ok${i}"></span></div>`).join('')}
+    </div>
+    <button class="big ghost" id="redo" style="background:transparent">Refazer o sorteio</button>
+    <p class="hint" style="margin-top:8px">Refazer gera links novos. Os links antigos continuam mostrando o sorteio antigo, então só refaça antes de mandar.</p>`;
+  const wa = () => $('#panel').querySelectorAll('[data-w]').forEach(a => {
+    const l = st.links[+a.dataset.w];
+    a.href = 'https://wa.me/?text=' + encodeURIComponent(`Oi, ${l.name}! Seu link do amigo secreto (só abra você 🤫): ${linkOf(l)}`);
+  });
+  wa();
+  if ($('#baseIn')) $('#baseIn').oninput = e => { st.base = e.target.value.trim().split('#')[0]; save(); wa(); };
+  $('#panel').querySelectorAll('[data-c]').forEach(b => b.onclick = async () => {
+    const i = +b.dataset.c, ok = $('#ok' + i);
+    try { await navigator.clipboard.writeText(linkOf(st.links[i])); ok.textContent = 'Copiado!'; }
+    catch { ok.textContent = linkOf(st.links[i]); }
+  });
+  $('#redo').onclick = () => { st.links = null; save(); form(); };
+}
+
+function friend(r) {
+  $('#app').innerHTML = `
+  <section class="band"><div class="reveal">
+    <h1>Oi, ${esc(r.giver)}!</h1>
+    <p class="lead" style="margin-inline:auto">Seu amigo secreto está aqui dentro. Confira se ninguém está olhando a sua tela.</p>
+    <svg class="env" id="env" viewBox="0 0 340 230" role="button" tabindex="0" aria-label="Abrir envelope">
+      <ellipse cx="170" cy="220" rx="140" ry="9" fill="#000" opacity=".2"/>
+      <rect x="20" y="40" width="300" height="175" rx="14" fill="#fff"/>
+      <path d="M20 54l150 96 150-96v147a14 14 0 0 1-14 14H34a14 14 0 0 1-14-14z" fill="#fbe3e7"/>
+      <path class="flap" d="M20 54a14 14 0 0 1 14-14h272a14 14 0 0 1 14 14l-150 96z" fill="#ffcf3f"/>
+      <circle cx="170" cy="140" r="22" fill="#d7263d"/>
+      <path d="M160 138c0-8 10-10 10-3 0-7 10-5 10 3 0 8-10 12-10 15 0-3-10-7-10-15z" fill="#fff"/>
+    </svg>
+    <button class="big" id="open" style="background:var(--gold);color:#5e0d18;max-width:340px">Abrir envelope</button>
+    <div class="tag" id="tag" hidden>
+      <div class="hint" style="margin:0">Você tirou</div>
+      <div class="who" id="who"></div>
+      <div class="meta" id="meta"></div>
+    </div>
+    <small class="foot">Guarde segredo até o dia da troca. <a href="#" id="newDraw">Organizar outro sorteio</a></small>
+  </div></section>`;
+  $('#who').textContent = r.recv;
+  $('#meta').innerHTML = [r.valor && 'Valor: ' + r.valor, r.data && 'Troca: ' + r.data].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('');
+  const open = () => { $('#env').classList.add('open'); setTimeout(() => { $('#tag').hidden = false; $('#open').hidden = true; }, 350); };
+  $('#open').onclick = open; $('#env').onclick = open;
+  $('#env').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
+  $('#newDraw').onclick = e => { e.preventDefault(); history.replaceState(null, '', location.pathname + location.search); route(); };
+}
+
+function bad() {
+  $('#app').innerHTML = `<section class="band"><div class="reveal"><h1>Link incompleto</h1><p class="lead" style="margin-inline:auto">Esse link parece cortado. Peça para a organizadora mandar de novo, copiando inteiro.</p><button class="big" id="home" style="max-width:340px;background:var(--gold);color:#5e0d18">Organizar um sorteio</button></div></section>`;
+  $('#home').onclick = () => { history.replaceState(null, '', location.pathname + location.search); route(); };
+}
+
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!h) return organizer();
+  const r = decode(h);
+  r ? friend(r) : bad();
+}
+addEventListener('hashchange', route);
+route();
+}
+</script>
+
+</body>
+</html>
